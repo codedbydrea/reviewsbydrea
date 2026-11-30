@@ -1,0 +1,712 @@
+
+/* =========================
+   REVIEWSBYDREA.
+   Visual identity
+========================= */
+
+:root {
+    --background: #111111;
+    --surface: #1c1c1c;
+    --cream: #efe7d9;
+    --gold: #b9a181;
+    --muted: #a49e94;
+    --border: #302e2b;
+
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', Arial, sans-serif;
+}
+
+/* General */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--background);
+    color: var(--cream);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+body:has(dialog[open]) {
+    overflow: hidden;
+}
+
+::selection {
+    background: var(--gold);
+    color: var(--background);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 5px;
+}
+
+/* Header */
+
+.header {
+    max-width: 1440px;
+    margin: auto;
+    padding: 25px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-family: var(--serif);
+    font-size: 25px;
+    letter-spacing: -1px;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-size: 12px;
+}
+
+.navigation a {
+    color: var(--muted);
+    transition: color 0.2s;
+}
+
+.navigation a:hover {
+    color: var(--cream);
+}
+
+.sound-toggle {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--gold);
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    transition: all 0.2s;
+}
+
+.sound-toggle:hover,
+.sound-toggle[aria-pressed="true"] {
+    border-color: var(--gold);
+    color: var(--cream);
+}
+
+/* Hero */
+
+.hero {
+    text-align: center;
+    padding: 100px 24px 90px;
+}
+
+.eyebrow {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(60px, 9vw, 115px);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -3px;
+    margin: 26px 0;
+}
+
+.hero h1 em {
+    font-weight: 400;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.hero-line {
+    width: 45px;
+    height: 1px;
+    background: var(--gold);
+    margin: 35px auto 22px;
+}
+
+.hero-caption {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 4px;
+}
+
+/* Journal */
+
+.journal {
+    max-width: 1200px;
+    margin: auto;
+    padding: 45px 6% 100px;
+    border-top: 1px solid var(--border);
+}
+
+.section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.section-heading h2 {
+    font-family: var(--serif);
+    font-size: 40px;
+    font-weight: 400;
+    letter-spacing: -1px;
+}
+
+#review-count {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    margin: 24px 0 35px;
+}
+
+.filter {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    transition: all 0.2s;
+}
+
+.filter:hover {
+    border-color: var(--gold);
+    color: var(--cream);
+}
+
+.filter.active {
+    background: var(--cream);
+    border-color: var(--cream);
+    color: var(--background);
+}
+
+/* Review gallery */
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 35px 24px;
+}
+
+.review-card {
+    display: block;
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--cream);
+    text-align: left;
+}
+
+.review-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: contain;
+    background: var(--surface);
+    border-radius: 3px;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+.review-card:hover .review-image {
+    transform: translateY(-5px);
+    opacity: 0.9;
+}
+
+.review-info {
+    padding: 15px 0;
+}
+
+.review-info h3 {
+    font-family: var(--serif);
+    font-size: 23px;
+    font-weight: 400;
+}
+
+.review-meta {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+
+.review-song {
+    color: var(--gold);
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+/* Review viewer */
+
+.review-modal {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(850px, 92vw);
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding: 35px;
+    background: var(--surface);
+    color: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.review-modal::backdrop {
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(8px);
+}
+
+.close-modal {
+    position: sticky;
+    top: 0;
+    display: block;
+    margin-left: auto;
+    margin-bottom: 12px;
+    width: 35px;
+    height: 35px;
+    background: var(--background);
+    color: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    font-size: 23px;
+    z-index: 2;
+}
+
+.modal-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 30px;
+}
+
+.modal-image {
+    display: block;
+    width: 100%;
+    border-radius: 3px;
+}
+
+.modal-details h2 {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 400;
+}
+
+.modal-details p {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 12px 0;
+}
+
+.soundtrack {
+    border-top: 1px solid var(--border);
+    margin-top: 25px;
+    padding-top: 20px;
+}
+
+.soundtrack iframe {
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+.soundtrack audio {
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* About */
+
+.about {
+    text-align: center;
+    border-top: 1px solid var(--border);
+    padding: 80px 24px;
+}
+
+.about h2 {
+    font-family: var(--serif);
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 400;
+    margin: 18px 0;
+}
+
+.about p {
+    max-width: 470px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.signature {
+    display: block;
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--gold);
+    font-size: 22px;
+    margin-top: 22px;
+}
+
+/* Footer */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 25px 6%;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 0.5px;
+}
+
+/* Tablet */
+
+@media (max-width: 850px) {
+    .reviews-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .header {
+        padding: 20px 5%;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .navigation {
+        gap: 12px;
+        font-size: 11px;
+    }
+
+    .sound-toggle {
+        padding: 6px 9px;
+        font-size: 10px;
+    }
+
+    .hero {
+        padding: 75px 15px 65px;
+    }
+
+    .hero h1 {
+        font-size: clamp(48px, 12vw, 70px);
+        letter-spacing: -2px;
+    }
+
+    .eyebrow {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .journal {
+        padding: 30px 5% 60px;
+    }
+
+    .section-heading h2 {
+        font-size: 32px;
+    }
+
+    .reviews-grid {
+        gap: 20px 12px;
+    }
+
+    .review-info h3 {
+        font-size: 19px;
+    }
+
+    .review-modal {
+        padding: 20px;
+    }
+
+    .modal-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+        transition: none !important;
+    }
+}
+
+
+/* Apple Music soundtrack player */
+
+.soundtrack .apple-player {
+    display: block;
+    width: 100%;
+    height: 175px;
+    border: none;
+    border-radius: 12px;
+    margin: 18px 0 12px;
+    background: transparent;
+}
+
+/* Final visual refinements */
+
+:root {
+    color-scheme: dark;
+}
+
+.review-modal {
+    scrollbar-width: thin;
+    scrollbar-color: #514a40 #1c1c1c;
+}
+
+.review-modal::-webkit-scrollbar {
+    width: 6px;
+}
+
+.review-modal::-webkit-scrollbar-track {
+    background: #1c1c1c;
+}
+
+.review-modal::-webkit-scrollbar-thumb {
+    background: #514a40;
+    border-radius: 10px;
+}
+
+.soundtrack .apple-player {
+    margin-top: 12px;
+    margin-bottom: 8px;
+}
+
+@media (min-width: 601px) {
+    .modal-image {
+        max-height: 72dvh;
+        object-fit: contain;
+    }
+}
+
+/* =============================
+   GALLERY SOUNDTRACKS
+   ============================= */
+
+.review-card {
+    align-self: start;
+    cursor: default;
+}
+
+.review-open {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.soundtrack-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(185, 161, 129, 0.18);
+    border-radius: 8px;
+    color: var(--gold, #b9a181);
+    font-family: inherit;
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.soundtrack-toggle:hover {
+    background: rgba(185, 161, 129, 0.08);
+    border-color: rgba(185, 161, 129, 0.4);
+}
+
+.track-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.track-arrow {
+    flex-shrink: 0;
+    font-size: 18px;
+    transition: transform 0.25s ease;
+}
+
+.soundtrack-toggle[aria-expanded="true"] .track-arrow {
+    transform: rotate(180deg);
+}
+
+.gallery-player {
+    margin-top: 8px;
+    animation: revealPlayer 0.3s ease both;
+}
+
+.gallery-player[hidden] {
+    display: none;
+}
+
+/* Smooth Apple Music loading */
+
+.player-wrapper {
+    position: relative;
+    width: 100%;
+    height: 175px;
+    margin: 12px 0 8px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.player-loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold, #b9a181);
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: opacity 0.3s ease;
+}
+
+.player-wrapper .apple-player {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    border: none;
+    border-radius: 12px;
+    background: transparent;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+}
+
+.player-wrapper.loaded .apple-player {
+    opacity: 1;
+}
+
+.player-wrapper.loaded .player-loading {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.music-link {
+    display: inline-block;
+    color: var(--gold, #b9a181);
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.music-link:hover {
+    text-decoration: underline;
+}
+
+@keyframes revealPlayer {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gallery-player {
+        animation: none;
+    }
+
+    .player-wrapper .apple-player,
+    .player-loading,
+    .track-arrow {
+        transition: none;
+    }
+}
+
+/* Soundtrack above the review */
+
+.review-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.review-card .soundtrack-toggle {
+    order: -2;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.review-card .gallery-player {
+    order: -1;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
+.review-card .review-open {
+    order: 0;
+}
+
+/* Larger Apple Music player inside the modal */
+
+.review-modal .player-wrapper {
+    height: 175px;
+}
+
+.review-modal .player-wrapper .apple-player {
+    height: 100%;
+    margin: 0;
+}
+

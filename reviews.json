@@ -1,0 +1,38 @@
+[
+    {
+        "id": "8-mile",
+        "title": "8 Mile",
+        "type": "film",
+        "year": 2002,
+        "genre": "Drama musical",
+        "rating": 5,
+        "date": "2026-11-28",
+        "image": "images/8-mile.jpg",
+        "review": "Lucha, Detroit, superación y mucho rap. Me sé la batalla final de memoria y escucho a este señor desde que tengo uso de razón, así que objetividad, ninguna.",
+        "song": {
+            "title": "Lose Yourself",
+            "artist": "Eminem",
+            "appleMusic": "https://embed.music.apple.com/es/song/lose-yourself-from-8-mile/1445727316",
+            "preview": "",
+            "url": "https://music.apple.com/es/song/lose-yourself-from-8-mile/1445727316"
+        }
+    },
+    {
+        "id": "d0ef180f-e8f8-445e-bc38-46830be1847e",
+        "title": "Half Man",
+        "type": "series",
+        "year": 2026,
+        "genre": "Drama",
+        "rating": 5,
+        "date": "2026-05-29",
+        "image": "images/HM.jpg",
+        "review": "R",
+        "song": {
+            "title": "Only You",
+            "artist": "Yazoo",
+            "appleMusic": "https://embed.music.apple.com/es/song/only-you/1436832967",
+            "preview": "",
+            "url": "https://music.apple.com/es/song/only-you/1436832967"
+        }
+    }
+]
