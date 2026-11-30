@@ -7,9 +7,6 @@
 const grid = document.getElementById("reviews-grid");
 const count = document.getElementById("review-count");
 const filters = document.querySelectorAll(".filter");
-const modal = document.getElementById("review-modal");
-const modalContent = document.getElementById("modal-content");
-const closeModal = document.getElementById("close-modal");
 
 let reviews = [];
 let currentFilter = "all";
@@ -71,7 +68,7 @@ function formatDate(date) {
     return new Date(date + "T12:00:00")
         .toLocaleDateString("en-GB", {
             day: "numeric",
-            month: "long",
+            month: "short",
             year: "numeric"
         });
 }
@@ -144,7 +141,7 @@ pageIndicator.textContent =
         card.className = "review-card";
 
         card.innerHTML = `
-            <button class="review-open" type="button">
+            <div class="review-open">
 
                 <img
                     class="review-image"
@@ -154,18 +151,14 @@ pageIndicator.textContent =
                 >
 
                 <div class="review-info">
+    <p class="review-meta">
+        ${escapeHTML(review.title)} ·
+        ${review.type === "film" ? "Film" : "Series"} ·
+        ${formatDate(review.date)}
+    </p>
+</div>
 
-                    <h3>${escapeHTML(review.title)}</h3>
-
-                    <p class="review-meta">
-                        ${escapeHTML(review.year)} ·
-                        ${review.type === "film" ? "Film" : "Series"}
-                        · ${formatDate(review.date)}
-                    </p>
-
-                </div>
-
-            </button>
+</div>
 
             <button
                 class="soundtrack-toggle"
@@ -183,8 +176,6 @@ pageIndicator.textContent =
             <div class="gallery-player" hidden></div>
         `;
 
-        const openButton =
-            card.querySelector(".review-open");
 
         const toggle =
             card.querySelector(".soundtrack-toggle");
@@ -192,9 +183,6 @@ pageIndicator.textContent =
         const player =
             card.querySelector(".gallery-player");
 
-        openButton.addEventListener("click", () => {
-            openReview(review);
-        });
 
         toggle.addEventListener("click", () => {
 
@@ -254,62 +242,6 @@ renderReviews();
     });
 });
 
-// Abrir una reseña
-
-function openReview(review) {
-
-    closeGalleryPlayer();
-
-    modalContent.innerHTML = `
-        <div class="modal-layout">
-
-            <img
-                class="modal-image"
-                src="${escapeHTML(review.image)}"
-                alt="Reseña de ${escapeHTML(review.title)}"
-            >
-
-            <div class="modal-details">
-
-                <span class="eyebrow">
-                    ${review.type === "film" ? "FILM" : "SERIES"}
-                    · ${escapeHTML(review.year)}
-                </span>
-
-                <h2>${escapeHTML(review.title)}</h2>
-
-                <p>${escapeHTML(review.genre)}</p>
-
-                <p style="color: var(--gold)">
-                    ${escapeHTML(review.rating)} / 5 ★
-                </p>
-
-                <p>${formatDate(review.date)}</p>
-
-                <div class="soundtrack">
-
-                    <span class="eyebrow">
-                        THE SOUNDTRACK
-                    </span>
-
-                    <div id="music-player"></div>
-
-                </div>
-
-            </div>
-
-        </div>
-    `;
-
-    modal.setAttribute("aria-label", review.title);
-    modal.showModal();
-    modal.scrollTop = 0;
-
-    loadMusic(
-        review.song,
-        document.getElementById("music-player")
-    );
-}
 
 // Comprobar enlaces de Apple Music
 
@@ -396,34 +328,6 @@ function loadMusic(song, player, showLink = true) {
     }
 }
 
-// Cerrar la reseña
-
-closeModal.addEventListener("click", () => {
-    modal.close();
-});
-
-modal.addEventListener("close", () => {
-    modalContent.innerHTML = "";
-});
-
-// Cerrar pulsando fuera
-
-modal.addEventListener("click", event => {
-
-    if (event.target === modal) {
-
-        const rect = modal.getBoundingClientRect();
-
-        if (
-            event.clientX < rect.left ||
-            event.clientX > rect.right ||
-            event.clientY < rect.top ||
-            event.clientY > rect.bottom
-        ) {
-            modal.close();
-        }
-    }
-});
 
 // =============================
 // JOURNAL NAVIGATION

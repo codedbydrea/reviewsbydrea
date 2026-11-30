@@ -239,10 +239,6 @@ a:focus-visible {
     transition: transform 0.3s, opacity 0.3s;
 }
 
-.review-card:hover .review-image {
-    transform: translateY(-5px);
-    opacity: 0.9;
-}
 
 .review-info {
     padding: 15px 0;
@@ -537,13 +533,7 @@ a:focus-visible {
 .review-open {
     display: block;
     width: 100%;
-    padding: 0;
-    border: none;
-    background: transparent;
-    color: inherit;
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
+    cursor: default;
 }
 
 .soundtrack-toggle {
@@ -787,7 +777,7 @@ a:focus-visible {
     }
 
     .journal-search {
-        margin-bottom: 25px;
+        margin-bottom: 10px;
     }
 
     .journal-search input {
@@ -795,11 +785,161 @@ a:focus-visible {
     }
 
     .journal-navigation {
-        margin-top: 20px;
+        margin-top: 10px;
     }
 
     .review-card:hover .review-image {
         transform: none;
         opacity: 1;
     }
+}
+/* =============================
+   MOBILE REFINEMENT
+   ============================= */
+
+@media (max-width: 600px) {
+
+    /* Cabecera y portada */
+
+    .header {
+        padding: 16px 5%;
+    }
+
+    .hero {
+        padding: 38px 16px 35px;
+    }
+
+    .hero h1 {
+        margin: 18px 0;
+    }
+
+    .hero-line {
+        margin: 22px auto 15px;
+    }
+
+    /* Journal */
+
+    .journal {
+        padding: 24px 5% 35px;
+    }
+
+    .filters {
+        margin: 10px 0;
+    }
+
+    .reviews-grid {
+        gap: 12px;
+    }
+
+    .review-card {
+        width: 100%;
+        max-width: 290px;
+        margin: 0 auto;
+    }
+
+    .review-image {
+        width: 100%;
+        height: auto;
+        max-height: 390px;
+        object-fit: contain;
+        background: transparent;
+    }
+
+    .review-info {
+    padding: 5px 0 0;
+    text-align: center;
+}
+
+.review-meta {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+    .review-card .soundtrack-toggle {
+        padding: 10px 12px;
+        margin-bottom: 8px;
+        min-height: 44px;
+    }
+
+    .review-card .gallery-player {
+        margin-bottom: 8px;
+    }
+
+    /* Ventana de detalles */
+
+    .review-modal {
+        width: 94vw;
+        max-height: 88dvh;
+        padding: 16px;
+    }
+
+    .modal-layout {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .modal-details {
+        grid-row: 1;
+    }
+
+    .modal-details h2 {
+        font-size: 30px;
+        margin: 6px 0;
+    }
+
+    .modal-details p {
+        margin: 6px 0;
+        font-size: 13px;
+    }
+
+    .modal-image {
+        grid-row: 2;
+        width: 100%;
+        max-height: 380px;
+        object-fit: contain;
+        margin: 0 auto;
+    }
+
+    .close-modal {
+        margin-bottom: 4px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .soundtrack {
+        margin-top: 14px;
+        padding-top: 12px;
+    }
+
+    /* Sobre mí */
+
+    .about {
+        padding: 40px 6%;
+    }
+
+    .about h2 {
+        font-size: 30px;
+    }
+}
+
+/* Compact mobile reviews */
+
+@media (max-width: 600px) {
+
+    .review-card .review-image {
+        width: min(100%, 250px);
+        height: auto;
+        aspect-ratio: 5 / 8;
+        max-height: 400px;
+        object-fit: cover;
+        object-position: center;
+        margin: 0 auto;
+    }
+
+    .journal-navigation button {
+        width: 36px;
+        height: 36px;
+    }
+
 }
