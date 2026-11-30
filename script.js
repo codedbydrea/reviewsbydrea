@@ -14,6 +14,20 @@ const closeModal = document.getElementById("close-modal");
 let reviews = [];
 let currentFilter = "all";
 let activePlayer = null;
+let currentPage = 0;
+let searchQuery = "";
+
+const searchInput = document.getElementById("review-search");
+const journalNavigation = document.getElementById("journal-navigation");
+const prevPage = document.getElementById("prev-page");
+const nextPage = document.getElementById("next-page");
+const pageIndicator = document.getElementById("page-indicator");
+
+const mobileView = window.matchMedia("(max-width: 600px)");
+
+function getPageSize() {
+    return mobileView.matches ? 1 : 6;
+}
 
 // Cargar las reseñas
 
@@ -68,10 +82,46 @@ function renderReviews() {
 
     closeGalleryPlayer();
 
-    const visibleReviews = reviews.filter(review =>
+    const visibleReviews = reviews.filter(review => {
+
+    const matchesFilter =
         currentFilter === "all" ||
-        review.type === currentFilter
-    );
+        review.type === currentFilter;
+
+    const matchesSearch = review.title
+        .toLowerCase()
+        .includes(searchQuery);
+
+    return matchesFilter && matchesSearch;
+});
+
+const pageSize = getPageSize();
+
+const totalPages = Math.max(
+    1,
+    Math.ceil(visibleReviews.length / pageSize)
+);
+
+currentPage = Math.max(
+    0,
+    Math.min(currentPage, totalPages - 1)
+);
+
+const start = currentPage * pageSize;
+
+const pageReviews = visibleReviews.slice(
+    start,
+    start + pageSize
+);
+
+journalNavigation.hidden = totalPages <= 1;
+
+prevPage.disabled = currentPage === 0;
+
+nextPage.disabled = currentPage >= totalPages - 1;
+
+pageIndicator.textContent =
+    `${currentPage + 1} / ${totalPages}`;
 
     count.textContent =
         `${visibleReviews.length} ${
@@ -87,7 +137,7 @@ function renderReviews() {
         return;
     }
 
-    visibleReviews.forEach(review => {
+    pageReviews.forEach(review => {
 
         const card = document.createElement("article");
 
@@ -198,7 +248,9 @@ filters.forEach(filter => {
 
         currentFilter = filter.dataset.filter;
 
-        renderReviews();
+currentPage = 0;
+
+renderReviews();
     });
 });
 
@@ -372,6 +424,101 @@ modal.addEventListener("click", event => {
         }
     }
 });
+
+// =============================
+// JOURNAL NAVIGATION
+// =============================
+
+// Buscador
+
+searchInput.addEventListener("input", () => {
+
+    searchQuery = searchInput.value
+        .trim()
+        .toLowerCase();
+
+    currentPage = 0;
+
+    renderReviews();
+});
+
+// Página anterior
+
+prevPage.addEventListener("click", () => {
+
+    if (currentPage > 0) {
+
+        currentPage--;
+
+        renderReviews();
+    }
+});
+
+// Página siguiente
+
+nextPage.addEventListener("click", () => {
+
+    if (!nextPage.disabled) {
+
+        currentPage++;
+
+        renderReviews();
+    }
+});
+
+// Adaptar la galería al tamaño de pantalla
+
+mobileView.addEventListener("change", () => {
+
+    currentPage = 0;
+
+    renderReviews();
+});
+
+// Deslizamiento lateral en móvil
+
+let touchStartX = 0;
+let touchStartY = 0;
+
+grid.addEventListener("touchstart", event => {
+
+    touchStartX = event.changedTouches[0].screenX;
+    touchStartY = event.changedTouches[0].screenY;
+
+}, { passive: true });
+
+grid.addEventListener("touchend", event => {
+
+    if (!mobileView.matches) return;
+
+    const touchEndX =
+        event.changedTouches[0].screenX;
+
+    const touchEndY =
+        event.changedTouches[0].screenY;
+
+    const distanceX = touchStartX - touchEndX;
+    const distanceY = touchStartY - touchEndY;
+
+    if (
+        Math.abs(distanceX) < 50 ||
+        Math.abs(distanceX) <= Math.abs(distanceY)
+    ) return;
+
+    if (distanceX > 0 && !nextPage.disabled) {
+
+        currentPage++;
+
+        renderReviews();
+
+    } else if (distanceX < 0 && currentPage > 0) {
+
+        currentPage--;
+
+        renderReviews();
+    }
+
+}, { passive: true });
 
 // Iniciar la web
 

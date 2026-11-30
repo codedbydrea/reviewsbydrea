@@ -61,7 +61,28 @@
             <button class="filter" data-filter="series">Series</button>
         </div>
 
-        <div id="reviews-grid" class="reviews-grid"></div>
+        <div class="journal-search">
+    <input
+        id="review-search"
+        type="search"
+        placeholder="Search reviews..."
+        aria-label="Search reviews"
+    >
+</div>
+
+<div id="reviews-grid" class="reviews-grid"></div>
+
+<div id="journal-navigation" class="journal-navigation">
+    <button id="prev-page" type="button" aria-label="Previous">
+        ←
+    </button>
+
+    <span id="page-indicator" aria-live="polite"></span>
+
+    <button id="next-page" type="button" aria-label="Next">
+        →
+    </button>
+</div>
 
     </main>
 

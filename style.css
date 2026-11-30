@@ -710,3 +710,96 @@ a:focus-visible {
     margin: 0;
 }
 
+/* =============================
+   JOURNAL NAVIGATION
+   ============================= */
+
+.journal-search {
+    margin-bottom: 28px;
+}
+
+.journal-search input {
+    width: 100%;
+    padding: 13px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--cream);
+    font-family: var(--sans);
+    font-size: 13px;
+    outline: none;
+}
+
+.journal-search input:focus {
+    border-color: var(--gold);
+}
+
+.journal-search input::placeholder {
+    color: var(--muted);
+}
+
+.journal-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.journal-navigation[hidden] {
+    display: none;
+}
+
+.journal-navigation button {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--cream);
+    font-size: 20px;
+    transition: all 0.2s;
+}
+
+.journal-navigation button:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.journal-navigation button:disabled {
+    opacity: 0.25;
+    cursor: default;
+}
+
+#page-indicator {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+
+    .reviews-grid {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 340px;
+        margin: auto;
+        touch-action: pan-y;
+    }
+
+    .journal-search {
+        margin-bottom: 25px;
+    }
+
+    .journal-search input {
+        font-size: 16px;
+    }
+
+    .journal-navigation {
+        margin-top: 20px;
+    }
+
+    .review-card:hover .review-image {
+        transform: none;
+        opacity: 1;
+    }
+}
