@@ -1431,11 +1431,3 @@ a:focus-visible {
         background-size: 10px;
     }
 }
-@media (max-width: 600px) {
-    html[lang="es"] .hero p:not(.eyebrow):not(.hero-caption) {
-        max-width: 300px;
-        margin-left: auto;
-        margin-right: auto;
-        text-wrap: balance;
-    }
-}
