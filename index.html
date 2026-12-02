@@ -21,7 +21,7 @@
 <link rel="alternate" hreflang="es" href="https://reviewsbydrea.com/">
 <link rel="alternate" hreflang="en" href="https://reviewsbydrea.com/en/">
 
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="style.css?v=7">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -73,6 +73,10 @@
             <button class="filter active" data-filter="all">Todo</button>
             <button class="filter" data-filter="film">Películas</button>
             <button class="filter" data-filter="series">Series</button>
+            <select id="review-sort" aria-label="Ordenar reseñas">
+        <option value="oldest">Más antiguas</option>
+        <option value="newest">Más recientes</option>
+    </select>
         </div>
 
         <div class="journal-search">
@@ -83,10 +87,7 @@
         aria-label="Search reviews"
     >
 
-    <select id="review-sort" aria-label="Ordenar reseñas">
-        <option value="oldest">Más antiguas</option>
-        <option value="newest">Más recientes</option>
-    </select>
+    
 </div>
 
 <div id="reviews-grid" class="reviews-grid"></div>
