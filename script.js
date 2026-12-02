@@ -377,7 +377,7 @@ function closeGalleryPlayer() {
 
     previous.audio.pause();
     previous.play.disabled = false;
-    previous.play.textContent = "▶";
+    previous.play.textContent = "${PLAY_ICON}";
 }
 
 // Filtros
@@ -468,7 +468,11 @@ function lookupTrack(trackId) {
         document.head.appendChild(script);
     });
 }
+const PLAY_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5L19 12L8 19Z" fill="currentColor"/></svg>`;
 
+const PAUSE_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5H10V19H7ZM14 5H17V19H14Z" fill="currentColor"/></svg>`;
+
+const LINK_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18L18 6M6 6H18V18" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
 function loadMusic(song, player) {
 
     const en = currentLanguage === "en";
@@ -481,7 +485,7 @@ function loadMusic(song, player) {
                 <button class="itunes-play"
                         type="button"
                         aria-label="${en ? "Play" : "Reproducir"}">
-                    ▶
+                    ${PLAY_ICON}
                 </button>
 
                 <div class="itunes-info">
@@ -511,7 +515,7 @@ function loadMusic(song, player) {
                 <a class="itunes-link"
                    target="_blank"
                    rel="noopener noreferrer">
-                    iTunes ↗
+                    iTunes ${LINK_ICON}
                 </a>
             </div>
 
@@ -678,7 +682,7 @@ await audio.play();
                 : (en ? "Preview unavailable." : "Muestra no disponible.");
 
             message.hidden = false;
-            play.textContent = "▶";
+            play.innerHTML = PLAY_ICON;
 
             console.error(error);
 
@@ -688,14 +692,14 @@ await audio.play();
             play.disabled = false;
 
             if (audio.paused) {
-                play.textContent = "▶";
+                play.textContent = "${PLAY_ICON}";
             }
         }
     });
 
     audio.addEventListener("play", () => {
 
-        play.textContent = "❚❚";
+        play.innerHTML = PAUSE_ICON;
 
         play.setAttribute(
             "aria-label",
@@ -705,7 +709,7 @@ await audio.play();
 
     audio.addEventListener("pause", () => {
 
-        play.textContent = "▶";
+        play.textContent = "${PLAY_ICON}";
 
         play.setAttribute(
             "aria-label",
@@ -731,7 +735,7 @@ function finishClip() {
 
     progress.value = 0;
     time.textContent = "0:00";
-    play.textContent = "▶";
+    play.textContent = "${PLAY_ICON}";
 }
 
 audio.addEventListener("timeupdate", () => {
@@ -774,7 +778,7 @@ audio.addEventListener("ended", finishClip);
 
         loaded = false;
         progress.disabled = true;
-        play.textContent = "▶";
+        play.textContent = "${PLAY_ICON}";
 
         message.textContent = en
             ? "Audio unavailable. Try again."

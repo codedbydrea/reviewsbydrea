@@ -1331,3 +1331,24 @@ a:focus-visible {
     font-family: Arial, sans-serif;
     font-variant-emoji: text;
 }
+/* Custom soundtrack icons */
+
+.itunes-play svg {
+    display: block;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+.itunes-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.itunes-link svg {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+}
