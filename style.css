@@ -1352,3 +1352,63 @@ a:focus-visible {
     height: 10px;
     flex-shrink: 0;
 }
+/* REVIEW SORT */
+
+.journal-search {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.journal-search input {
+    flex: 1;
+    min-width: 0;
+}
+/* REVIEW SORT */
+
+#review-sort {
+    appearance: none;
+    -webkit-appearance: none;
+    flex-shrink: 0;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    padding: 10px 24px 10px 4px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    color: var(--gold);
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    color-scheme: dark;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eee4d2' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 4px center;
+    background-size: 12px;
+}
+
+#review-sort option {
+    background: var(--surface);
+    color: var(--cream);
+}
+
+#review-sort:focus {
+    outline: none;
+}
+
+#review-sort:focus-visible {
+    outline: 1px solid var(--gold);
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .journal-search {
+        gap: 8px;
+    }
+
+    #review-sort {
+        font-size: 11px;
+    }
+}

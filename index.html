@@ -18,8 +18,8 @@
 <meta property="og:description" content="Entre fotogramas y dramas. Opiniones poco objetivas y canciones muy bien elegidas.">
 <meta property="og:locale" content="es_ES">
 
-<link rel="alternate" hreflang="es" href="https://codedbydrea.github.io/reviewsbydrea/">
-<link rel="alternate" hreflang="en" href="https://codedbydrea.github.io/reviewsbydrea/en/">
+<link rel="alternate" hreflang="es" href="https://reviewsbydrea.com/">
+<link rel="alternate" hreflang="en" href="https://reviewsbydrea.com/en/">
 
     <link rel="stylesheet" href="style.css?v=4">
 
@@ -82,6 +82,11 @@
         placeholder="Buscar reseñas..."
         aria-label="Search reviews"
     >
+
+    <select id="review-sort" aria-label="Ordenar reseñas">
+        <option value="oldest">Más antiguas</option>
+        <option value="newest">Más recientes</option>
+    </select>
 </div>
 
 <div id="reviews-grid" class="reviews-grid"></div>

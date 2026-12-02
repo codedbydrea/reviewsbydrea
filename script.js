@@ -125,6 +125,31 @@ document.querySelectorAll(".lang-button").forEach(button => {
 });
 
 const searchInput = document.getElementById("review-search");
+const sortSelect = document.getElementById("review-sort");
+
+let currentSort = localStorage.getItem("reviewSort") === "newest"
+    ? "newest"
+    : "oldest";
+
+sortSelect.value = currentSort;
+
+sortSelect.options[0].textContent =
+    currentLanguage === "en" ? "Oldest first" : "Más antiguas";
+
+sortSelect.options[1].textContent =
+    currentLanguage === "en" ? "Newest first" : "Más recientes";
+
+sortSelect.setAttribute(
+    "aria-label",
+    currentLanguage === "en" ? "Sort reviews" : "Ordenar reseñas"
+);
+
+sortSelect.addEventListener("change", () => {
+    currentSort = sortSelect.value;
+    localStorage.setItem("reviewSort", currentSort);
+    currentPage = 0;
+    renderReviews();
+});
 const journalNavigation = document.getElementById("journal-navigation");
 const prevPage = document.getElementById("prev-page");
 const nextPage = document.getElementById("next-page");
@@ -201,7 +226,11 @@ function renderReviews() {
 
     return matchesFilter && matchesSearch;
 });
-
+visibleReviews.sort((a, b) =>
+    currentSort === "newest"
+        ? b.date.localeCompare(a.date)
+        : a.date.localeCompare(b.date)
+);
 const pageSize = getPageSize();
 
 const totalPages = Math.max(
