@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="../">
+<link rel="preconnect" href="https://embed.music.apple.com">
+<link rel="dns-prefetch" href="https://embed.music.apple.com">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>reviewsbydrea.</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta name="description" content="Between frames and drama. Questionably objective opinions and impeccably chosen songs.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="reviewsbydrea.">
+<meta property="og:description" content="Between frames and drama. Questionably objective opinions and impeccably chosen songs.">
+<meta property="og:locale" content="en_GB">
+
+<link rel="alternate" hreflang="es" href="https://codedbydrea.github.io/reviewsbydrea/">
+<link rel="alternate" hreflang="en" href="https://codedbydrea.github.io/reviewsbydrea/en/">
+
+    <link rel="stylesheet" href="style.css?v=4">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Cabecera -->
+    <header class="header">
+        <a href="en/index.html" class="logo">reviewsbydrea.</a>
+
+        <nav class="navigation">
+    <a href="en/index.html#journal" data-i18n="navReviews">Reviews</a>
+<a href="en/index.html#about" data-i18n="navAbout">About me</a>
+
+    <div class="language-switch">
+        <button type="button" class="lang-button active" data-lang="es" aria-pressed="true">ES</button>
+        <span>/</span>
+        <button type="button" class="lang-button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+</nav>
+    </header>
+
+    <!-- Portada -->
+    <section class="hero">
+        <span class="eyebrow">UN DIARIO DE CINE PERSONAL</span>
+
+        <h1>Entre fotogramas<br><em>y dramas.</em></h1>
+
+        <p>Opiniones poco objetivas y canciones muy bien elegidas.</p>
+
+        <div class="hero-line"></div>
+
+        <span class="hero-caption">
+            PELÍCULAS · SERIES · MÚSICA
+        </span>
+    </section>
+
+    <!-- Galería de reseñas -->
+    <main id="journal" class="journal">
+
+        <div class="section-heading">
+            <h2>Mis reseñas.</h2>
+            <span id="review-count"></span>
+        </div>
+
+        <div class="filters">
+            <button class="filter active" data-filter="all">Todo</button>
+            <button class="filter" data-filter="film">Películas</button>
+            <button class="filter" data-filter="series">Series</button>
+        </div>
+
+        <div class="journal-search">
+    <input
+        id="review-search"
+        type="search"
+        placeholder="Buscar reseñas..."
+        aria-label="Search reviews"
+    >
+</div>
+
+<div id="reviews-grid" class="reviews-grid"></div>
+
+<div id="journal-navigation" class="journal-navigation">
+    <button id="prev-page" type="button" aria-label="Previous">
+        ←
+    </button>
+
+    <span id="page-indicator" aria-live="polite"></span>
+
+    <button id="next-page" type="button" aria-label="Next">
+        →
+    </button>
+</div>
+<div class="view-all-container">
+    <button id="view-all" class="view-all-button"
+        type="button" aria-expanded="false" hidden>
+        Ver todas las reseñas
+    </button>
+</div>
+    </main>
+
+
+    <!-- Sobre mí -->
+    <section id="about" class="about">
+        <span class="eyebrow">DETRÁS DE CÁMARAS</span>
+
+        <h2>Películas. Opiniones. Temazos.</h2>
+
+        <p>
+            Un pequeño rincón de internet donde guardar
+            las historias que me obsesionan y las canciones que
+            me hacen volver a ellas.
+        </p>
+
+        <span class="signature">— drea🍒</span>
+    </section>
+
+    <!-- Pie de página -->
+    <footer class="footer">
+        <span>© 2026 reviewsbydrea.</span>
+        <span>Hecho con amor por las buenas historias.</span>
+    </footer>
+
+    <script src="script.js?v=5"></script>
+
+</body>
+</html>

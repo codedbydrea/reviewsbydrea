@@ -18,7 +18,9 @@ let showAllReviews = false;
 // IDIOMAS ES / EN
 // =============================
 
-let currentLanguage = localStorage.getItem("language") === "en"
+const siteRoot = new URL("./", document.baseURI);
+
+let currentLanguage = document.documentElement.lang === "en"
     ? "en"
     : "es";
 
@@ -107,12 +109,17 @@ document.querySelectorAll(".lang-button").forEach(button => {
 
     button.addEventListener("click", () => {
 
-        currentLanguage = button.dataset.lang;
+        const language = button.dataset.lang;
 
-        localStorage.setItem("language", currentLanguage);
+        if (language === currentLanguage) return;
 
-        applyLanguage();
-renderReviews();
+        const destination = new URL(
+            language === "en" ? "en/" : "./",
+            siteRoot
+        );
+
+
+        window.location.assign(destination.href);
 
     });
 });
@@ -377,7 +384,7 @@ function closeGalleryPlayer() {
 
     previous.audio.pause();
     previous.play.disabled = false;
-    previous.play.textContent = "${PLAY_ICON}";
+    previous.play.innerHTML = PLAY_ICON;
 }
 
 // Filtros
@@ -692,7 +699,7 @@ await audio.play();
             play.disabled = false;
 
             if (audio.paused) {
-                play.textContent = "${PLAY_ICON}";
+                play.innerHTML = PLAY_ICON;
             }
         }
     });
@@ -709,7 +716,7 @@ await audio.play();
 
     audio.addEventListener("pause", () => {
 
-        play.textContent = "${PLAY_ICON}";
+        play.innerHTML = PLAY_ICON;
 
         play.setAttribute(
             "aria-label",
@@ -735,7 +742,7 @@ function finishClip() {
 
     progress.value = 0;
     time.textContent = "0:00";
-    play.textContent = "${PLAY_ICON}";
+    play.innerHTML = PLAY_ICON;
 }
 
 audio.addEventListener("timeupdate", () => {
@@ -778,7 +785,7 @@ audio.addEventListener("ended", finishClip);
 
         loaded = false;
         progress.disabled = true;
-        play.textContent = "${PLAY_ICON}";
+        play.innerHTML = PLAY_ICON;
 
         message.textContent = en
             ? "Audio unavailable. Try again."
