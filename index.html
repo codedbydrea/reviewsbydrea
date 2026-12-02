@@ -16,7 +16,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -26,24 +26,29 @@
         <a href="./" class="logo">reviewsbydrea.</a>
 
         <nav class="navigation">
-            <a href="#journal">Journal</a>
-            <a href="#about">About</a>
+    <a href="#journal" data-i18n="navReviews">Reseñas</a>
+    <a href="#about" data-i18n="navAbout">Sobre mí</a>
 
-        </nav>
+    <div class="language-switch">
+        <button type="button" class="lang-button active" data-lang="es" aria-pressed="true">ES</button>
+        <span>/</span>
+        <button type="button" class="lang-button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+</nav>
     </header>
 
     <!-- Portada -->
     <section class="hero">
-        <span class="eyebrow">A PERSONAL FILM JOURNAL</span>
+        <span class="eyebrow">UN DIARIO DE CINE PERSONAL</span>
 
-        <h1>Cinema,<br><em>with feeling.</em></h1>
+        <h1>Entre fotogramas<br><em>y dramas.</em></h1>
 
-        <p>Every story has a soundtrack.</p>
+        <p>Opiniones poco objetivas y canciones muy bien elegidas.</p>
 
         <div class="hero-line"></div>
 
         <span class="hero-caption">
-            FILMS · SERIES · MUSIC
+            PELÍCULAS · SERIES · MÚSICA
         </span>
     </section>
 
@@ -51,13 +56,13 @@
     <main id="journal" class="journal">
 
         <div class="section-heading">
-            <h2>The journal.</h2>
+            <h2>Mis reseñas.</h2>
             <span id="review-count"></span>
         </div>
 
         <div class="filters">
-            <button class="filter active" data-filter="all">All</button>
-            <button class="filter" data-filter="film">Films</button>
+            <button class="filter active" data-filter="all">Todo</button>
+            <button class="filter" data-filter="film">Películas</button>
             <button class="filter" data-filter="series">Series</button>
         </div>
 
@@ -65,7 +70,7 @@
     <input
         id="review-search"
         type="search"
-        placeholder="Search reviews..."
+        placeholder="Buscar reseñas..."
         aria-label="Search reviews"
     >
 </div>
@@ -83,30 +88,34 @@
         →
     </button>
 </div>
-
+<div class="view-all-container">
+    <button id="view-all" class="view-all-button"
+        type="button" aria-expanded="false" hidden>
+        Ver todas las reseñas
+    </button>
+</div>
     </main>
 
 
     <!-- Sobre mí -->
     <section id="about" class="about">
-        <span class="eyebrow">BEHIND THE SCREEN</span>
+        <span class="eyebrow">DETRÁS DE CÁMARAS</span>
 
-        <h2>Films. Feelings. Soundtracks.</h2>
+        <h2>Películas. Opiniones. Temazos.</h2>
 
         <p>
             Un pequeño rincón de internet donde guardar
-            las historias que me emocionan, las películas
-            que no puedo olvidar y las canciones que
+            las historias que me obsesionan y las canciones que
             me hacen volver a ellas.
         </p>
 
-        <span class="signature">— Drea</span>
+        <span class="signature">— drea🍒</span>
     </section>
 
     <!-- Pie de página -->
     <footer class="footer">
         <span>© 2026 reviewsbydrea.</span>
-        <span>Made with love for cinema.</span>
+        <span>Hecho con amor por las buenas historias.</span>
     </footer>
 
     <script src="script.js"></script>
