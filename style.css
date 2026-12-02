@@ -1326,3 +1326,8 @@ a:focus-visible {
     flex-shrink: 0;
     text-align: center;
 }
+.itunes-play,
+.itunes-link {
+    font-family: Arial, sans-serif;
+    font-variant-emoji: text;
+}
