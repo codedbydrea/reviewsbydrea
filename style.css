@@ -1431,3 +1431,241 @@ a:focus-visible {
         background-size: 10px;
     }
 }
+/* =============================
+   SOCIAL LINKS
+   ============================= */
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    color: var(--gold);
+    transition: color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.social-links svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+}
+
+.social-links a:hover {
+    color: var(--cream);
+    transform: translateY(-3px);
+}
+/* EMAIL CONTACT */
+
+.email-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: none;
+    color: var(--gold);
+    transition: color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.email-toggle:hover {
+    color: var(--cream);
+    transform: translateY(-3px);
+}
+
+.email-popup {
+    width: fit-content;
+    max-width: 100%;
+    margin: 8px auto 0;
+    padding: 14px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.email-popup[hidden] {
+    display: none;
+}
+
+#email-label {
+    color: var(--gold);
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.email-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--cream);
+    overflow-wrap: anywhere;
+}
+
+#copy-email {
+    background: transparent;
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    padding: 5px 12px;
+    color: var(--gold);
+    font-size: 10px;
+    transition: all 0.2s ease;
+}
+
+#copy-email:hover {
+    background: var(--gold);
+    color: var(--background);
+}
+
+#email-feedback {
+    display: block;
+    color: var(--gold);
+    font-size: 11px;
+}
+
+#email-feedback:not(:empty) {
+    margin-top: 8px;
+}
+/* =============================
+   PRIVACY / LEGAL PAGES
+   ============================= */
+
+.legal-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.legal-page .header {
+    width: 100%;
+}
+
+.legal-content {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 75px 30px 90px;
+    flex: 1;
+}
+
+.legal-content h1 {
+    font-family: var(--serif);
+    font-size: clamp(38px, 7vw, 65px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -2px;
+    margin: 18px 0;
+}
+
+.legal-date {
+    color: var(--gold);
+    font-size: 11px;
+    margin-bottom: 30px;
+}
+
+.legal-content .legal-intro {
+    color: var(--cream);
+    font-size: 15px;
+    margin-bottom: 35px;
+}
+
+.legal-content section {
+    border-top: 1px solid var(--border);
+    padding: 26px 0;
+}
+
+.legal-content h2 {
+    font-family: var(--serif);
+    font-size: 23px;
+    font-weight: 400;
+    margin-bottom: 14px;
+}
+
+.legal-content p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+}
+
+.legal-content p + p {
+    margin-top: 12px;
+}
+
+.legal-content strong {
+    color: var(--cream);
+    font-weight: 600;
+}
+
+.legal-content a {
+    color: var(--gold);
+}
+
+.legal-content a:hover {
+    color: var(--cream);
+    text-decoration: underline;
+}
+
+.legal-back {
+    display: inline-block;
+    margin-top: 25px;
+    font-size: 12px;
+}
+
+.footer .privacy-link {
+    color: var(--gold);
+    transition: color 0.2s ease;
+}
+
+.footer .privacy-link:hover {
+    color: var(--cream);
+}
+
+@media (max-width: 600px) {
+    .legal-content {
+        padding: 40px 6% 50px;
+    }
+
+    .legal-content h1 {
+        letter-spacing: -1px;
+    }
+
+    .legal-content h2 {
+        font-size: 21px;
+    }
+}
+/* Centrar el enlace de privacidad en escritorio */
+
+@media (min-width: 601px) {
+    .footer:has(.privacy-link) {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+    }
+
+    .footer .privacy-link {
+        justify-self: center;
+    }
+
+    .footer:has(.privacy-link) span:first-child {
+        justify-self: start;
+    }
+
+    .footer:has(.privacy-link) span:last-child {
+        justify-self: end;
+    }
+}

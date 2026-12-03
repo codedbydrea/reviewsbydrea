@@ -3,8 +3,6 @@
 <html lang="es">
 <head>
 
-<link rel="preconnect" href="https://embed.music.apple.com">
-<link rel="dns-prefetch" href="https://embed.music.apple.com">
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,7 +19,7 @@
 <link rel="alternate" hreflang="es" href="https://reviewsbydrea.com/">
 <link rel="alternate" hreflang="en" href="https://reviewsbydrea.com/en/">
 
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=10">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -125,15 +123,82 @@
         </p>
 
         <span class="signature">— drea🍒</span>
+        <div class="social-links">
+
+    <a href="https://www.instagram.com/codedbydrea/"
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Instagram" title="Instagram">
+
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.6"
+             aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5"/>
+            <circle cx="12" cy="12" r="4"/>
+            <circle cx="17.5" cy="6.5" r="1"
+                    fill="currentColor" stroke="none"/>
+        </svg>
+
+    </a>
+
+    <a href="https://www.pinterest.com/codedbydrea/"
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Pinterest" title="Pinterest">
+
+        <svg viewBox="0 0 24 24" fill="currentColor"
+             aria-hidden="true">
+            <path d="M12 0a12 12 0 0 0-4.37 23.17c-.05-.95-.01-2.1.24-3.13l1.54-6.52s-.38-.76-.38-1.89c0-1.77 1.03-3.1 2.3-3.1 1.09 0 1.61.82 1.61 1.8 0 1.1-.7 2.73-1.05 4.24-.3 1.26.63 2.3 1.88 2.3 2.27 0 4.01-2.39 4.01-5.84 0-3.05-2.19-5.18-5.32-5.18-3.62 0-5.75 2.72-5.75 5.53 0 1.1.42 2.27.95 2.91.1.13.12.24.09.37l-.36 1.46c-.06.24-.19.29-.44.17-1.65-.77-2.68-3.19-2.68-5.13 0-4.18 3.04-8.02 8.76-8.02 4.6 0 8.18 3.28 8.18 7.67 0 4.58-2.89 8.27-6.9 8.27-1.35 0-2.62-.7-3.05-1.53l-.83 3.45A12 12 0 1 0 12 0z"/>
+        </svg>
+
+    </a>
+
+    <button class="email-toggle"
+        type="button"
+        aria-label="Email"
+        aria-expanded="false"
+        aria-controls="email-popup"
+        title="Email">
+
+    <svg viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="1.6"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2"/>
+        <path d="m3 7 9 6 9-6"/>
+    </svg>
+
+</button>
+
+</div>
+<div id="email-popup" class="email-popup" hidden>
+
+    <span id="email-label">CONTACTO</span>
+
+    <div class="email-content">
+        <span>codedbydrea@gmail.com</span>
+
+        <button id="copy-email" type="button">
+            Copiar
+        </button>
+    </div>
+
+    <span id="email-feedback" aria-live="polite"></span>
+
+</div>
     </section>
 
     <!-- Pie de página -->
     <footer class="footer">
-        <span>© 2026 reviewsbydrea.</span>
-        <span>Hecho con amor por las buenas historias.</span>
-    </footer>
+    <span>© 2026 reviewsbydrea.</span>
 
-    <script src="script.js?v=5"></script>
+    <a href="privacy.html" class="privacy-link">
+        Privacidad
+    </a>
+
+    <span>Hecho con amor por las buenas historias.</span>
+</footer>
+
+    <script src="script.js?v=7"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0840f80cdddc4e8c8994298527950417"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

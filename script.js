@@ -153,6 +153,19 @@ sortSelect.addEventListener("change", () => {
 const journalNavigation = document.getElementById("journal-navigation");
 const prevPage = document.getElementById("prev-page");
 const nextPage = document.getElementById("next-page");
+prevPage.setAttribute(
+    "aria-label",
+    currentLanguage === "en"
+        ? "Previous page"
+        : "Página anterior"
+);
+
+nextPage.setAttribute(
+    "aria-label",
+    currentLanguage === "en"
+        ? "Next page"
+        : "Página siguiente"
+);
 const pageIndicator = document.getElementById("page-indicator");
 const viewAllButton = document.getElementById("view-all");
 const mobileView = window.matchMedia("(max-width: 600px)");
@@ -320,7 +333,9 @@ pageIndicator.textContent =
     </p>
 
     <div class="artwork-stars"
-     aria-label="${review.rating} de 5 estrellas">
+     aria-label="${review.rating} ${currentLanguage === "en"
+    ? "out of 5 stars"
+    : "de 5 estrellas"}">
 
     ${Array.from({ length: 5 }, (_, i) => {
         const fill = Math.max(
@@ -941,3 +956,73 @@ if (event.target.closest(".gallery-player")) return;
 
 applyLanguage();
 loadReviews();
+// =============================
+// EMAIL CONTACT
+// =============================
+
+const emailToggle = document.querySelector(".email-toggle");
+const emailPopup = document.getElementById("email-popup");
+const copyEmail = document.getElementById("copy-email");
+const emailFeedback = document.getElementById("email-feedback");
+
+const contactEmail = "codedbydrea@gmail.com";
+const emailEnglish = currentLanguage === "en";
+
+let emailFeedbackTimer;
+
+document.getElementById("email-label").textContent =
+    emailEnglish ? "CONTACT" : "CONTACTO";
+
+copyEmail.textContent =
+    emailEnglish ? "Copy" : "Copiar";
+
+function closeEmailPopup() {
+    emailPopup.hidden = true;
+    emailToggle.setAttribute("aria-expanded", "false");
+}
+
+emailToggle.addEventListener("click", () => {
+    emailPopup.hidden = !emailPopup.hidden;
+
+    emailToggle.setAttribute(
+        "aria-expanded",
+        String(!emailPopup.hidden)
+    );
+});
+
+document.addEventListener("click", event => {
+    if (
+        !emailPopup.contains(event.target) &&
+        !emailToggle.contains(event.target)
+    ) {
+        closeEmailPopup();
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !emailPopup.hidden) {
+        closeEmailPopup();
+        emailToggle.focus();
+    }
+});
+
+copyEmail.addEventListener("click", async () => {
+    clearTimeout(emailFeedbackTimer);
+
+    try {
+        await navigator.clipboard.writeText(contactEmail);
+
+        emailFeedback.textContent =
+            emailEnglish ? "Copied!" : "¡Copiado!";
+
+    } catch {
+        emailFeedback.textContent =
+            emailEnglish
+                ? "Please copy the address manually."
+                : "Copia la dirección manualmente.";
+    }
+
+    emailFeedbackTimer = setTimeout(() => {
+        emailFeedback.textContent = "";
+    }, 2500);
+});
