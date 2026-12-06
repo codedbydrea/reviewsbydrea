@@ -226,5 +226,28 @@
             "preview": "",
             "url": "https://music.apple.com/es/album/deep-in-the-meadow/6814870921?i=6814871228&uo=4"
         }
+    },
+    {
+        "id": "68b879d4-c873-4804-ab72-d537238f569f",
+        "title": "All of Us Strangers",
+        "type": "film",
+        "year": 2023,
+        "genre": "Drama  / Fantasía",
+        "genreEn": "Drama / Fantasy",
+        "rating": 5,
+        "date": "2026-12-06",
+        "image": "images/allofusstrangers.jpg",
+        "review": "Llevo escuchando The Power of Love en bucle mientras miro la pared desde que terminé la película. Destruida, arruinada, devastada. Pero como buena masoca, volvería a ver esta melancólica y onírica preciosidad mil veces.",
+        "reviewEn": "I’ve had The Power of Love on repeat while staring at the wall ever since I finished the film. Destroyed, ruined, devastated. But like the masochist I am, I’d happily watch this melancholic, dreamlike gem a thousand times over.",
+        "song": {
+            "title": "The Power of Love",
+            "artist": "Frankie Goes to Hollywood",
+            "itunesId": "1367997622",
+            "clipStart": 0,
+            "clipEnd": 28.5,
+            "appleMusic": "https://embed.music.apple.com/es/album/the-power-of-love/1367992369?i=1367997622&uo=4",
+            "preview": "",
+            "url": "https://music.apple.com/es/album/the-power-of-love/1367992369?i=1367997622&uo=4"
+        }
     }
 ]
