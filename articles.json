@@ -7,7 +7,7 @@
         "category": "analysis",
         "date": "2026-12-25",
         "author": "drea",
-        "image": "images/half-man-photo.jpg",
+        "image": "images/half-man-article.jpg",
         "featured": true,
         "relatedReviews": [
             "Half Man"
@@ -31,6 +31,12 @@
                 "text": "Half Man te obliga a convivir con esa contradicción. A comprender sin justificar, a sentir empatía sin absolver y a reconocer que el amor, por sí solo, no siempre es suficiente. Y menos aún cuando es tan tóxico. "
             },
             {
+                "type": "image",
+                "src": "images/half-man-photo.jpg",
+                "alt": "",
+                "caption": "Ruben y Niall en la boda de la muerte"
+            },
+            {
                 "type": "paragraph",
                 "text": "En definitiva, Richard Gadd ha conseguido que me obsesione durante meses con dos hombres que, como bien dije en la reseña, necesitaban terapia urgente. Por suerte, yo ya lo he superado. Creo."
             }
@@ -51,6 +57,12 @@
             {
                 "type": "paragraph",
                 "text": "Half Man forces you to sit with that contradiction. To understand without justifying, to empathise without absolving, and to recognise that love alone isn't always enough. Especially when it's this toxic."
+            },
+            {
+                "type": "image",
+                "src": "images/half-man-photo.jpg",
+                "alt": "",
+                "caption": "Ruben and Niall at the death wedding"
             },
             {
                 "type": "paragraph",

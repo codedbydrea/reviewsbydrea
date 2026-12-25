@@ -4,7 +4,20 @@ const categoryButtons = document.querySelectorAll(".editorial-filter");
 
 let articles = [];
 let currentCategory = "all";
+let currentPage = 0;
+let showAllArticles = false;
 
+const journalNavigation = document.getElementById("journal-navigation");
+const prevPage = document.getElementById("prev-page");
+const nextPage = document.getElementById("next-page");
+const pageIndicator = document.getElementById("page-indicator");
+const viewAllButton = document.getElementById("view-all");
+
+const mobileView = window.matchMedia("(max-width: 600px)");
+
+function getPageSize() {
+    return mobileView.matches ? 1 : 6;
+}
 const isEnglish = document.documentElement.lang === "en";
 const basePath = isEnglish ? "../" : "";
 
@@ -122,16 +135,54 @@ function renderFeatured() {
 }
 
 function renderArticles() {
+
     const filtered = articles.filter(article =>
         currentCategory === "all" ||
         article.category === currentCategory
     );
 
-    articlesGrid.innerHTML = filtered.length
-        ? filtered.map(article => createArticleCard(article)).join("")
-        : `<p class="editorial-empty">
-            ${t.empty}
-           </p>`;
+    const pageSize = getPageSize();
+
+    const totalPages = Math.max(
+        1,
+        Math.ceil(filtered.length / pageSize)
+    );
+
+    currentPage = Math.max(
+        0,
+        Math.min(currentPage, totalPages - 1)
+    );
+
+    const start = currentPage * pageSize;
+
+    const pageArticles = showAllArticles
+        ? filtered
+        : filtered.slice(start, start + pageSize);
+
+    journalNavigation.hidden =
+        showAllArticles || totalPages <= 1;
+
+    viewAllButton.hidden =
+        !showAllArticles && totalPages <= 1;
+
+    viewAllButton.textContent = showAllArticles
+        ? (isEnglish ? "View less" : "Ver menos")
+        : (isEnglish ? "View all articles" : "Ver todos los artículos");
+
+    viewAllButton.setAttribute(
+        "aria-expanded",
+        String(showAllArticles)
+    );
+
+    prevPage.disabled = currentPage === 0;
+    nextPage.disabled = currentPage >= totalPages - 1;
+
+    pageIndicator.textContent =
+        `${currentPage + 1} / ${totalPages}`;
+
+    articlesGrid.innerHTML = pageArticles.length
+        ? pageArticles.map(article => createArticleCard(article)).join("")
+        : `<p class="editorial-empty">${t.empty}</p>`;
 }
 
 categoryButtons.forEach(button => {
@@ -146,9 +197,90 @@ categoryButtons.forEach(button => {
         button.setAttribute("aria-pressed", "true");
 
         currentCategory = button.dataset.category;
+currentPage = 0;
+showAllArticles = false;
 
-        renderArticles();
+renderArticles();
     });
 });
+// =============================
+// ARTICLE NAVIGATION
+// =============================
 
+viewAllButton.addEventListener("click", () => {
+
+    showAllArticles = !showAllArticles;
+    currentPage = 0;
+
+    renderArticles();
+
+    if (!showAllArticles) {
+        articlesGrid.closest("section").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }
+});
+
+prevPage.addEventListener("click", () => {
+
+    if (currentPage > 0) {
+        currentPage--;
+        renderArticles();
+    }
+});
+
+nextPage.addEventListener("click", () => {
+
+    if (!nextPage.disabled) {
+        currentPage++;
+        renderArticles();
+    }
+});
+
+mobileView.addEventListener("change", () => {
+
+    currentPage = 0;
+    renderArticles();
+});
+
+// Deslizamiento lateral en móvil
+
+let touchStartX = 0;
+let touchStartY = 0;
+
+articlesGrid.addEventListener("touchstart", event => {
+
+    touchStartX = event.changedTouches[0].screenX;
+    touchStartY = event.changedTouches[0].screenY;
+
+}, { passive: true });
+
+articlesGrid.addEventListener("touchend", event => {
+
+    if (!mobileView.matches || showAllArticles) return;
+
+    const distanceX =
+        touchStartX - event.changedTouches[0].screenX;
+
+    const distanceY =
+        touchStartY - event.changedTouches[0].screenY;
+
+    if (
+        Math.abs(distanceX) < 50 ||
+        Math.abs(distanceX) <= Math.abs(distanceY)
+    ) return;
+
+    if (distanceX > 0 && !nextPage.disabled) {
+
+        currentPage++;
+        renderArticles();
+
+    } else if (distanceX < 0 && currentPage > 0) {
+
+        currentPage--;
+        renderArticles();
+    }
+
+}, { passive: true });
 loadArticles();

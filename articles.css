@@ -569,3 +569,21 @@
     margin-top: auto;
     padding-top: 18px;
 }
+/* Article pagination */
+
+.articles-page .journal-navigation {
+    margin-top: 35px;
+}
+
+.articles-page .journal-navigation[hidden],
+.articles-page .view-all-button[hidden] {
+    display: none !important;
+}
+
+.articles-page .view-all-container:has(button[hidden]) {
+    display: none;
+}
+
+.editorial-grid {
+    touch-action: pan-y;
+}
