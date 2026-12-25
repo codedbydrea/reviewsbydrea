@@ -8,7 +8,7 @@
     --background: #111111;
     --surface: #1c1c1c;
     --cream: #efe7d9;
-    --gold: #b9a181;
+    --gold: #c9ac83;
     --muted: #a49e94;
     --border: #302e2b;
 
@@ -136,6 +136,7 @@ a:focus-visible {
 
 .hero h1 em {
     font-weight: 400;
+    color: var(--gold);
 }
 
 .hero p {
@@ -545,9 +546,9 @@ a:focus-visible {
     margin-top: 10px;
     padding: 12px 14px;
     background: rgba(255, 255, 255, 0.025);
-    border: 1px solid rgba(185, 161, 129, 0.18);
+    border: 1px solid rgba(201, 172, 131, 0.18);
     border-radius: 8px;
-    color: var(--gold, #b9a181);
+    color: var(--gold, #eabb72);
     font-family: inherit;
     font-size: 12px;
     text-align: left;
@@ -557,8 +558,8 @@ a:focus-visible {
 }
 
 .soundtrack-toggle:hover {
-    background: rgba(185, 161, 129, 0.08);
-    border-color: rgba(185, 161, 129, 0.4);
+    background: rgba(201, 172, 131, 0.08);
+    border-color: rgba(201, 172, 131, 0.4);
 }
 
 .track-name {
@@ -603,7 +604,7 @@ a:focus-visible {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--gold, #b9a181);
+    color: var(--gold, #eabb72);
     font-size: 11px;
     letter-spacing: 1px;
     transition: opacity 0.3s ease;
@@ -633,7 +634,7 @@ a:focus-visible {
 
 .music-link {
     display: inline-block;
-    color: var(--gold, #b9a181);
+    color: var(--gold, #eabb72);
     font-size: 12px;
     text-decoration: none;
 }
@@ -1131,9 +1132,9 @@ a:focus-visible {
 
 .view-all-button {
     background: transparent;
-    border: 1px solid rgba(185, 161, 138, 0.4);
+    border: 1px solid rgba(201, 172, 131, 0.4);
     border-radius: 30px;
-    color: #b9a18a;
+    color: var(--gold);
     padding: 11px 24px;
     font-family: inherit;
     font-size: 13px;
@@ -1142,13 +1143,13 @@ a:focus-visible {
 }
 
 .view-all-button:hover {
-    background: #b9a18a;
+    background: var(--gold);
     color: #111111;
-    border-color: #b9a18a;
+    border-color: var(--gold);
 }
 
 .view-all-button:focus-visible {
-    outline: 2px solid #b9a18a;
+    outline: 2px solid var(--gold);
     outline-offset: 4px;
 }
 

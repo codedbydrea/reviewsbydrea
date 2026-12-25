@@ -19,7 +19,7 @@ function getPageSize() {
     return mobileView.matches ? 1 : 6;
 }
 const isEnglish = document.documentElement.lang === "en";
-const basePath = isEnglish ? "../" : "";
+const basePath = "/";
 
 const translations = {
     es: {
@@ -116,9 +116,11 @@ function createArticleCard(article, featured = false) {
                 </span>
 
                 <a class="editorial-read"
-                   href="article.html?id=${encodeURIComponent(article.id)}">
-                    ${t.read} →
-                </a>
+    href="${article.slug
+        ? `${isEnglish ? "/en" : ""}/articles/${encodeURIComponent(article.slug)}/`
+        : `${isEnglish ? "/en/" : "/"}article.html?id=${encodeURIComponent(article.id)}`}">
+    ${t.read} →
+</a>
 
             </div>
 

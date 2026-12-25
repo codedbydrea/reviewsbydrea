@@ -1,7 +1,7 @@
 const reader = document.getElementById("article-reader");
 
 const isEnglish = document.documentElement.lang === "en";
-const basePath = isEnglish ? "../" : "";
+const basePath = "/";
 
 const translations = {
     es: {
@@ -79,29 +79,18 @@ function imagePath(path) {
     return `${basePath}${path}`;
 }
 
-function updateLanguageLinks(id) {
+function updateLanguageLinks(id, slug) {
     const languageLinks = document.querySelectorAll(
         ".language-switch a"
     );
 
     languageLinks.forEach(link => {
         const language = link.textContent.trim().toLowerCase();
+        const prefix = language === "en" ? "/en" : "";
 
-        const query = id
-            ? `?id=${encodeURIComponent(id)}`
-            : "";
-
-        if (language === "es") {
-            link.href = isEnglish
-                ? `../article.html${query}`
-                : `article.html${query}`;
-        }
-
-        if (language === "en") {
-            link.href = isEnglish
-                ? `article.html${query}`
-                : `en/article.html${query}`;
-        }
+        link.href = slug
+            ? `${prefix}/articles/${encodeURIComponent(slug)}/`
+            : `${prefix}/article.html?id=${encodeURIComponent(id || "")}`;
     });
 }
 
@@ -148,9 +137,9 @@ function renderBlock(block) {
 async function loadArticle() {
     try {
         const params = new URLSearchParams(window.location.search);
-        const id = params.get("id");
+        const id = document.body.dataset.articleId || params.get("id");
 
-        updateLanguageLinks(id);
+        
 
         const response = await fetch(`${basePath}articles.json`);
 
@@ -165,7 +154,16 @@ async function loadArticle() {
             reader.textContent = t.notFound;
             return;
         }
+        if (!document.body.dataset.articleId && article.slug) {
+    const prefix = isEnglish ? "/en" : "";
 
+    window.location.replace(
+        `${prefix}/articles/${encodeURIComponent(article.slug)}/`
+    );
+
+    return;
+}
+updateLanguageLinks(article.id, article.slug);
         const title = isEnglish
             ? article.titleEn || article.title
             : article.title;
@@ -217,14 +215,93 @@ async function loadArticle() {
                 <p class="reading-signature">
                     — ${escapeHTML(article.author)} 🍒
                 </p>
+<section class="reading-share">
+    <p class="share-heading">
+        ${isEnglish
+            ? "Share this article"
+            : "Comparte este artículo"}
+    </p>
 
+    <div class="share-actions">
+
+        <button type="button" id="share-article"
+            class="share-button">
+            <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 16V3"/>
+                <path d="m7 8 5-5 5 5"/>
+                <path d="M5 13v7h14v-7"/>
+            </svg>
+            <span>${isEnglish ? "Share" : "Compartir"}</span>
+        </button>
+
+        <button type="button" id="copy-article"
+            class="share-button">
+            <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2"/>
+                <path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/>
+            </svg>
+            <span>${isEnglish ? "Copy link" : "Copiar enlace"}</span>
+        </button>
+
+    </div>
+
+    <p id="share-status" class="share-status"
+        role="status"></p>
+</section>
             </div>
         `;
+
+        setupSharing(title);
 
     } catch (error) {
         console.error(error);
         reader.textContent = t.error;
     }
 }
+async function copyArticleLink() {
+    const status = document.getElementById("share-status");
 
+    try {
+        await navigator.clipboard.writeText(window.location.href);
+
+        status.textContent = isEnglish
+            ? "Link copied!"
+            : "¡Enlace copiado!";
+    } catch {
+        status.textContent = isEnglish
+            ? "Please copy the URL from your browser."
+            : "Copia el enlace desde tu navegador.";
+    }
+}
+
+function setupSharing(title) {
+    const shareButton = document.getElementById("share-article");
+    const copyButton = document.getElementById("copy-article");
+    const status = document.getElementById("share-status");
+
+    copyButton.addEventListener("click", copyArticleLink);
+
+    shareButton.addEventListener("click", async () => {
+        if (navigator.share) {
+            try {
+                await navigator.share({
+                    title: title,
+                    url: window.location.href
+                });
+            } catch (error) {
+                if (error.name !== "AbortError") {
+                    status.textContent = isEnglish
+                        ? "Try copying the link instead."
+                        : "Prueba a copiar el enlace.";
+                }
+            }
+        } else {
+            await copyArticleLink();
+        }
+    });
+}
 loadArticle();
