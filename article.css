@@ -202,3 +202,69 @@
         margin: 28px 0;
     }
 }
+/* =============================
+   ARTICLE SHARING
+   ============================= */
+
+.reading-share {
+    margin-top: 45px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.reading-share .share-heading {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin: 0 0 24px;
+}
+
+.share-actions {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+}
+
+.share-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    background: transparent;
+    border: 0;
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    padding: 0;
+    transition: color 0.2s ease;
+}
+
+.share-button svg {
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--cream);
+    transition: border-color 0.2s ease;
+}
+
+.share-button:hover {
+    color: var(--cream);
+}
+
+.share-button:hover svg {
+    border-color: var(--gold);
+}
+
+.reading-share .share-status {
+    font-size: 11px;
+    color: var(--gold);
+    min-height: 18px;
+    margin: 15px 0 0;
+}
