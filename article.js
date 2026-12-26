@@ -545,7 +545,13 @@ function setupStory(article, title, subject) {
                 status.textContent = isEnglish
                     ? "Story ready! Tap again to share or save."
                     : "¡Historia lista! Pulsa otra vez para compartir o guardar.";
+const readyMessage = status.textContent;
 
+setTimeout(() => {
+    if (status.textContent === readyMessage) {
+        status.textContent = "";
+    }
+}, 6000);
             } catch (error) {
                 console.error(error);
 

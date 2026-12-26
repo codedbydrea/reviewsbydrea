@@ -285,10 +285,12 @@
     transition: border-color 0.2s ease;
 }
 
-.share-actions .share-button:hover {
-    color: var(--cream);
-}
+@media (hover: hover) and (pointer: fine) {
+    .share-actions .share-button:hover {
+        color: var(--cream);
+    }
 
-.share-actions .share-button:hover svg {
-    border-color: var(--gold);
+    .share-actions .share-button:hover svg {
+        border-color: var(--gold);
+    }
 }
