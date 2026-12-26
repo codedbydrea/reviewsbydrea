@@ -321,6 +321,13 @@ function setupSharing(title) {
                     status.textContent = isEnglish
                         ? "Try copying the link instead."
                         : "Prueba a copiar el enlace.";
+                        const shareMessage = status.textContent;
+
+setTimeout(() => {
+    if (status.textContent === shareMessage) {
+        status.textContent = "";
+    }
+}, 4000);
                 }
             }
         } else {
