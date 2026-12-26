@@ -1628,12 +1628,8 @@ a:focus-visible {
 }
 
 .footer .privacy-link {
-    color: var(--gold);
-    transition: color 0.2s ease;
-}
-
-.footer .privacy-link:hover {
     color: var(--cream);
+    transition: color 0.2s ease;
 }
 
 @media (max-width: 600px) {
