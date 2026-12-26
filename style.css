@@ -1093,7 +1093,7 @@ a:focus-visible {
     padding: 3px;
     font: inherit;
     font-size: 13px;
-    color: inherit;
+    color: var(--cream);
     opacity: 0.45;
     cursor: pointer;
     transition: opacity 0.2s ease;
@@ -1978,4 +1978,16 @@ a:focus-visible {
     .navigation .lang-button {
         font-size: 11px;
     }
+}
+.navigation .language-switch a {
+    color: var(--cream);
+    opacity: 0.45;
+    transition: opacity 0.2s ease;
+}
+
+.navigation .language-switch a.active,
+.navigation .language-switch a[aria-current="page"],
+.navigation .language-switch a:hover {
+    color: var(--cream);
+    opacity: 1;
 }
