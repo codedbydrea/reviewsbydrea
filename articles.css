@@ -541,9 +541,10 @@
     margin: 0;
 }
 
-.featured-card .editorial-read,
-.editorial-card .editorial-read {
+.articles-page .featured-card a.editorial-read,
+.articles-page .editorial-card a.editorial-read {
     margin-top: 18px;
+    color: var(--gold) !important;
 }
 /* Align article card links */
 
@@ -586,4 +587,8 @@
 
 .editorial-grid {
     touch-action: pan-y;
+}
+.share-button:disabled {
+    opacity: 0.5;
+    cursor: wait;
 }
