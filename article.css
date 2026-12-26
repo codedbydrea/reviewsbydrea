@@ -11,7 +11,7 @@
 .reading-back {
     display: inline-block;
     font-size: 13px;
-    color: var(--muted) !important;
+    color: var(--gold) !important;
     transition: color 0.2s ease;
 }
 

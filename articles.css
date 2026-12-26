@@ -545,6 +545,12 @@
 .articles-page .editorial-card a.editorial-read {
     margin-top: 18px;
     color: var(--gold) !important;
+    transition: color 0.2s ease;
+}
+
+.articles-page .featured-card a.editorial-read:hover,
+.articles-page .editorial-card a.editorial-read:hover {
+    color: var(--cream) !important;
 }
 /* Align article card links */
 
