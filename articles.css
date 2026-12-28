@@ -114,7 +114,8 @@
 /* FEATURED ARTICLE */
 
 .featured-section {
-    border-top: 1px solid var(--editorial-border);
+    position: relative;
+    border-top: none;
     padding-top: 32px;
     padding-bottom: 65px;
 }
@@ -186,7 +187,8 @@
 /* LATEST ARTICLES */
 
 .latest-section {
-    border-top: 1px solid var(--editorial-border);
+    position: relative;
+    border-top: none;
     padding-top: 42px;
     padding-bottom: 85px;
 }
@@ -597,4 +599,17 @@
 .share-button:disabled {
     opacity: 0.5;
     cursor: wait;
+}
+/* Unified section dividers */
+
+.featured-section::before,
+.latest-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1200px, 100vw);
+    height: 1px;
+    background: var(--border);
 }

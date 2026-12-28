@@ -1,0 +1,138 @@
+
+/* COLLECTIONS LIBRARY */
+
+.collections-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 6% 90px;
+    border-top: 1px solid var(--border);
+}
+
+.collections-section .section-heading {
+    margin-bottom: 35px;
+}
+
+.collections-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 35px;
+}
+
+/* COLLECTION CARD */
+
+.collection-card {
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.collection-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.collection-cover {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 0px;
+    background: #1c1e22;
+}
+
+.collection-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.collection-info {
+    padding: 16px 18px 20px;
+}
+
+.collection-title {
+    font-family: var(--serif);
+    font-size: 25px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--cream);
+    margin: 0 0 7px;
+    transition: color 0.2s ease;
+}
+
+.collection-meta {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0;
+}
+
+/* HOVER */
+
+@media (hover: hover) {
+    .collection-link:hover .collection-cover img {
+        transform: scale(1.035);
+    }
+
+    .collection-link:hover .collection-title {
+        color: var(--gold);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .collections-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px;
+    }
+}
+
+@media (max-width: 600px) {
+    .collections-section {
+        padding: 40px 6% 60px;
+    }
+
+    .collections-grid {
+        gap: 25px 16px;
+    }
+
+    .collection-title {
+        font-size: 19px;
+    }
+
+    .collection-info {
+    padding: 12px 12px 15px;
+}
+
+    .collection-meta {
+        font-size: 11px;
+    }
+}
+/* PINNED COLLECTION */
+
+.collection-cover {
+    position: relative;
+}
+
+.collection-pin {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 9px;
+    background: rgba(20, 22, 25, 0.9);
+    color: var(--gold);
+    border-radius: 3px;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+}
+
+.collection-pin svg {
+    width: 13px;
+    height: 13px;
+}

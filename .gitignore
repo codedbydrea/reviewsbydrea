@@ -1,0 +1,24 @@
+# Studio
+/studio.html
+/studio.css
+/studio.js
+
+# Review editor
+/editor.html
+/editor.css
+/editor.js
+
+# Article editor
+/article-editor.html
+/article-editor.css
+/article-editor.js
+
+# Collection editor
+/collection-editor.html
+/collection-editor.css
+/collection-editor.js
+
+# Tests and backups
+/test-music.html
+*.zip
+* copy*

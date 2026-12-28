@@ -1,0 +1,89 @@
+[
+    {
+        "id": "historias-que-duelen",
+        "slug": "historias-que-duelen",
+        "title": "Las rompecorazones.",
+        "titleEn": "The Heartbreakers",
+        "description": "Historias que te dejan mirando a la pared durante horas mientras te replanteas tu existencia y el sentido de la vida.",
+        "descriptionEn": "Stories that leave you staring at the wall for hours, questioning your very existence and the meaning of life.",
+        "image": "images/collection-historias.jpg",
+        "author": "drea",
+        "date": "2026-12-27",
+        "updated": "2026-12-28",
+        "pinned": true,
+        "items": [
+            {
+                "title": "All of Us Strangers",
+                "titleEn": "All of Us Strangers",
+                "year": 2023,
+                "type": "film",
+                "image": "images/collection-all-of-us-strangers.jpg",
+                "reviewId": "",
+                "articleId": ""
+            },
+            {
+                "title": "Atonement",
+                "titleEn": "Atonement",
+                "year": 2007,
+                "type": "film",
+                "image": "images/expiación.jpg",
+                "reviewId": "",
+                "articleId": ""
+            },
+            {
+                "title": "Half Man",
+                "titleEn": "Half Man",
+                "year": 2026,
+                "type": "miniseries",
+                "image": "images/collection-half-man.jpg",
+                "reviewId": "",
+                "articleId": ""
+            },
+            {
+                "title": "On the Sea",
+                "titleEn": "On the Sea",
+                "year": 2025,
+                "type": "film",
+                "image": "images/danyjack2.jpg",
+                "reviewId": "",
+                "articleId": ""
+            },
+            {
+                "title": "Edward Scissorhands",
+                "titleEn": "Edward Scissorhands",
+                "year": 1990,
+                "type": "film",
+                "image": "images/eduardo.jpg",
+                "reviewId": "",
+                "articleId": ""
+            },
+            {
+                "title": "La bola negra",
+                "titleEn": "La bola negra",
+                "year": 2026,
+                "type": "film",
+                "image": "images/bolanegra.jpg",
+                "reviewId": "",
+                "articleId": ""
+            },
+            {
+                "title": "Hamnet",
+                "titleEn": "Hamnet",
+                "year": 2025,
+                "type": "film",
+                "image": "images/hamnet.jpg",
+                "reviewId": "",
+                "articleId": ""
+            },
+            {
+                "title": "Les Misérables",
+                "titleEn": "Les Misérables",
+                "year": 2012,
+                "type": "film",
+                "image": "images/miserables2.jpg",
+                "reviewId": "",
+                "articleId": ""
+            }
+        ]
+    }
+]
