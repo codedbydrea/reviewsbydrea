@@ -181,32 +181,33 @@
         font-size: 11px;
     }
 
+    
     .playlist-item {
         gap: 12px;
-        padding: 14px 0;
+        padding: 16px 0;
         flex-wrap: wrap;
     }
 
     .playlist-number {
         width: 16px;
-        font-size: 11px;
+        font-size: 13px;
     }
 
     .playlist-item-image {
-        width: 60px;
+        width: 76px;
     }
 
     .playlist-item-title {
-        font-size: 15px;
+        font-size: 17px;
     }
 
     .playlist-item-meta {
-        font-size: 11px;
+        font-size: 13px;
     }
 
     .playlist-item-links {
         width: 100%;
-        padding-left: 100px;
+        padding-left: 116px;
     }
 }
 /* MOBILE PLAYLIST REFINEMENTS */

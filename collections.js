@@ -1,7 +1,18 @@
 
 const grid = document.getElementById("collections-grid");
 const isEnglish = document.documentElement.lang === "en";
+const controls = document.getElementById("collections-controls");
+const pagination = document.querySelector(".collections-pagination");
+const prevButton = document.getElementById("collections-prev");
+const nextButton = document.getElementById("collections-next");
+const pageLabel = document.getElementById("collections-page");
+const viewAllButton = document.getElementById("collections-view-all");
 
+const collectionsPerPage = 6;
+
+let currentPage = 1;
+let showAll = false;
+let allCollections = [];
 const translations = {
     es: {
         pinned: "Fijada",
@@ -48,7 +59,30 @@ function renderCollections(collections) {
         return;
     }
 
-    grid.innerHTML = sorted.map(collection => {
+    const totalPages = Math.max(1, Math.ceil(sorted.length / collectionsPerPage));
+
+currentPage = Math.min(currentPage, totalPages);
+
+const visibleCollections = showAll
+    ? sorted
+    : sorted.slice(
+        (currentPage - 1) * collectionsPerPage,
+        currentPage * collectionsPerPage
+    );
+
+controls.hidden = sorted.length <= collectionsPerPage;
+pagination.hidden = showAll;
+
+pageLabel.textContent = `${currentPage} / ${totalPages}`;
+
+prevButton.disabled = currentPage === 1;
+nextButton.disabled = currentPage === totalPages;
+
+viewAllButton.textContent = showAll
+    ? (isEnglish ? "Show fewer collections" : "Ver menos colecciones")
+    : (isEnglish ? "View all collections" : "Ver todas las colecciones");
+
+grid.innerHTML = visibleCollections.map(collection => {
 
         const title = isEnglish
             ? collection.titleEn || collection.title
@@ -122,7 +156,8 @@ async function loadCollections() {
 
         const collections = await response.json();
 
-        renderCollections(collections);
+        allCollections = collections;
+        renderCollections(allCollections);
 
     } catch (error) {
 
@@ -131,5 +166,25 @@ async function loadCollections() {
 
     }
 }
+
+prevButton.addEventListener("click", () => {
+    if (currentPage > 1) {
+        currentPage--;
+        renderCollections(allCollections);
+    }
+});
+
+nextButton.addEventListener("click", () => {
+    if (currentPage < Math.ceil(allCollections.length / collectionsPerPage)) {
+        currentPage++;
+        renderCollections(allCollections);
+    }
+});
+
+viewAllButton.addEventListener("click", () => {
+    showAll = !showAll;
+    currentPage = 1;
+    renderCollections(allCollections);
+});
 
 loadCollections();

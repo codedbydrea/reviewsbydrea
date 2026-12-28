@@ -50,7 +50,7 @@
                 Colecciones
             </a>
 
-            <a href="/#about">Sobre mí</a>
+            <a href="/about/">Sobre mí</a>
 
             <div class="language-switch">
                 <a href="/collections/" class="lang-button active" aria-current="page">ES</a>
@@ -106,7 +106,25 @@
                 <h2 id="collections-heading">Mis colecciones.</h2>
             </div>
 
-            <div id="collections-grid" class="collections-grid"></div>
+            
+<div id="collections-grid" class="collections-grid"></div>
+
+<div id="collections-controls" class="collections-controls" hidden>
+
+    <div class="collections-pagination">
+        <button id="collections-prev" type="button" aria-label="Página anterior">←</button>
+
+        <span id="collections-page" aria-live="polite">1 / 1</span>
+
+        <button id="collections-next" type="button" aria-label="Página siguiente">→</button>
+    </div>
+
+    <button id="collections-view-all" type="button">
+        Ver todas las colecciones
+    </button>
+
+</div>
+
 
         </section>
 

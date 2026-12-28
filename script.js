@@ -89,9 +89,6 @@ function applyLanguage() {
     document.getElementById("review-search").placeholder = t.search;
     document.getElementById("review-search").setAttribute("aria-label", t.search);
 
-    document.querySelector(".about .eyebrow").textContent = t.aboutEyebrow;
-    document.querySelector(".about h2").textContent = t.aboutTitle;
-    document.querySelector(".about p").textContent = t.aboutText;
 
     document.querySelector(".footer span:last-child").textContent = t.footer;
 
@@ -956,73 +953,3 @@ if (event.target.closest(".gallery-player")) return;
 
 applyLanguage();
 loadReviews();
-// =============================
-// EMAIL CONTACT
-// =============================
-
-const emailToggle = document.querySelector(".email-toggle");
-const emailPopup = document.getElementById("email-popup");
-const copyEmail = document.getElementById("copy-email");
-const emailFeedback = document.getElementById("email-feedback");
-
-const contactEmail = "codedbydrea@gmail.com";
-const emailEnglish = currentLanguage === "en";
-
-let emailFeedbackTimer;
-
-document.getElementById("email-label").textContent =
-    emailEnglish ? "CONTACT" : "CONTACTO";
-
-copyEmail.textContent =
-    emailEnglish ? "Copy" : "Copiar";
-
-function closeEmailPopup() {
-    emailPopup.hidden = true;
-    emailToggle.setAttribute("aria-expanded", "false");
-}
-
-emailToggle.addEventListener("click", () => {
-    emailPopup.hidden = !emailPopup.hidden;
-
-    emailToggle.setAttribute(
-        "aria-expanded",
-        String(!emailPopup.hidden)
-    );
-});
-
-document.addEventListener("click", event => {
-    if (
-        !emailPopup.contains(event.target) &&
-        !emailToggle.contains(event.target)
-    ) {
-        closeEmailPopup();
-    }
-});
-
-document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && !emailPopup.hidden) {
-        closeEmailPopup();
-        emailToggle.focus();
-    }
-});
-
-copyEmail.addEventListener("click", async () => {
-    clearTimeout(emailFeedbackTimer);
-
-    try {
-        await navigator.clipboard.writeText(contactEmail);
-
-        emailFeedback.textContent =
-            emailEnglish ? "Copied!" : "¡Copiado!";
-
-    } catch {
-        emailFeedback.textContent =
-            emailEnglish
-                ? "Please copy the address manually."
-                : "Copia la dirección manualmente.";
-    }
-
-    emailFeedbackTimer = setTimeout(() => {
-        emailFeedback.textContent = "";
-    }, 2500);
-});
