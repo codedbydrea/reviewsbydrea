@@ -98,15 +98,15 @@ function renderBlock(block) {
     switch (block.type) {
 
         case "paragraph":
-            return `<p>${escapeHTML(block.text)}</p>`;
+            return `<p>${formatInlineText(block.text)}</p>`;
 
         case "heading":
-            return `<h2>${escapeHTML(block.text)}</h2>`;
+            return `<h2>${formatInlineText(block.text)}</h2>`;
 
         case "quote":
             return `
                 <blockquote>
-                    ${escapeHTML(block.text)}
+                    ${formatInlineText(block.text)}
                 </blockquote>
             `;
 
@@ -612,3 +612,8 @@ setTimeout(() => {
 }
 
 loadArticle();
+function formatInlineText(text) {
+    return escapeHTML(text || "")
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
+}
